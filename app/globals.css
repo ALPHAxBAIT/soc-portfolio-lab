@@ -1,0 +1,19 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg-primary: #ffffff;
+  --bg-subtle: #fafafa;
+  --ink-primary: #09090b;
+  --ink-muted: #52525b;
+  --border-hairline: #e4e4e7;
+  --accent-blue: #2563eb;
+}
+
+body {
+  background-color: var(--bg-primary);
+  color: var(--ink-primary);
+  font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  -webkit-font-smoothing: antialiased;
+}
