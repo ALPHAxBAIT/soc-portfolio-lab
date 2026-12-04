@@ -16,6 +16,7 @@ import {
   Search,
   Binary,
   RefreshCw,
+  ExternalLink,
 } from "lucide-react";
 
 type TabKey = "lab" | "cv" | "projects" | "docs";
@@ -104,34 +105,49 @@ const CERTIFICATIONS = [
 const PROJECTS = [
   {
     code: "PRJ-01",
+    title: "Samsara-Flux — Mahoraga & Dabora Self-Learning Cyber Defense",
+    stack: ["Python", "FastAPI", "NumPy", "SQLite", "Next.js", "Hugging Face", "Vercel"],
+    summary:
+      "Split-cloud self-learning cyber defense platform pairing the Mahoraga Engine (0/8 to 8/8 threat-category Adaptation Wheel synthesizing SQLite hot-patch rules from invariant tokens and feature centroids) with the Dabora Engine (160-dim structural + n-gram Episodic Threat Memory, cosine similarity search, and an asyncio replay worker retraining an online L2-regularized classifier) and a continuous log collector daemon.",
+    repoUrl: "https://github.com/ALPHAxBAIT/samsara-flux",
+    liveUrl: "https://samsara-flux-web-5saykl0hn-alpha-x-bait.vercel.app", 
+  },
+  {
+    code: "PRJ-02",
     title: "Hybrid AI Phishing & IOC Triage Engine",
     stack: ["Python", "FastAPI", "dnspython", "URLhaus", "Gemini 2.5 Flash"],
     summary:
       "Three-stage SOC triage pipeline combining RFC email header verification (SPF/DKIM/DMARC), IDN punycode detection, live URLhaus feed enrichment, IOC defanging, and MITRE ATT&CK mapping.",
+    repoUrl: "https://github.com/ALPHAxBAIT/soc-portfolio-lab",
+    labTool: "phishing" as const,
   },
   {
-    code: "PRJ-02",
+    code: "PRJ-03",
     title: "AI Dependency & IaC Vulnerability Scanner",
     stack: ["Python", "OSV.dev API", "Static Policy Rules", "Gemini 2.5 Flash"],
     summary:
       "Batch CVE scanner querying OSV.dev across PyPI/npm lockfiles alongside Dockerfile least-privilege and hardcoded-secret static checks, generating prioritized patch commands.",
+    repoUrl: "https://github.com/ALPHAxBAIT/soc-portfolio-lab",
+    labTool: "vuln" as const,
   },
   {
-    code: "PRJ-03",
+    code: "PRJ-04",
     title: "Cryptographic Protocols & Error-Correcting Architecture",
     stack: ["AES-256-GCM", "Curve25519", "TLS 1.3 / IPsec", "HMAC-SHA256", "Hamming(7,4)"],
     summary:
       "Interactive cryptographic integrity and coding-theory architecture implementing Hamming(7,4) syndrome error correction, HMAC-SHA256 tamper verification, and modern cipher-suite analysis.",
+    //repoUrl: "https://github.com/ALPHAxBAIT/soc-portfolio-lab",
+    labTool: "crypto" as const,
   },
   {
-    code: "PRJ-04",
+    code: "PRJ-05",
     title: "DALUMAT Multi-Pipeline Information Retrieval Engine",
     stack: ["Python", "Flask", "TF-IDF", "BM25", "S-BERT"],
     summary:
       "Benchmarked lexical, probabilistic, and semantic retrieval models across 22,000+ records with automated Precision, Recall, F1, MRR, NDCG, and latency telemetry logging.",
   },
   {
-    code: "PRJ-05",
+    code: "PRJ-06",
     title: "Role-Based F&B POS & Inventory Management Platform",
     stack: ["PHP", "MySQL", "JavaScript", "Tailwind CSS", "RBAC Auth"],
     summary:
@@ -1033,9 +1049,7 @@ export default function PortfolioPage() {
           </div>
         )}
 
-        {/* =============================================================== */}
-        {/* TAB 03: PORTFOLIO PROJECTS                                      */}
-        {/* =============================================================== */}
+        {/* TAB 03: PORTFOLIO PROJECTS */}
         {activeTab === "projects" && (
           <div className="space-y-6">
             <div className="border-b border-zinc-200 pb-4">
@@ -1062,15 +1076,54 @@ export default function PortfolioPage() {
                     <p className="text-xs text-zinc-600 mt-2 leading-relaxed">{p.summary}</p>
                   </div>
 
-                  <div className="flex flex-wrap gap-1.5 mt-4 pt-4 border-t border-zinc-100">
-                    {p.stack.map((tech) => (
-                      <span
-                        key={tech}
-                        className="px-2 py-0.5 bg-zinc-100 text-zinc-700 font-mono text-[11px]"
-                      >
-                        {tech}
-                      </span>
-                    ))}
+                  <div className="mt-4 pt-4 border-t border-zinc-100 space-y-3">
+                    <div className="flex flex-wrap gap-1.5">
+                      {p.stack.map((tech) => (
+                        <span
+                          key={tech}
+                          className="px-2 py-0.5 bg-zinc-100 text-zinc-700 font-mono text-[11px]"
+                        >
+                          {tech}
+                        </span>
+                      ))}
+                    </div>
+
+                    {(p.repoUrl || p.liveUrl || p.labTool) && (
+                      <div className="flex flex-wrap items-center gap-3 pt-1 font-mono text-xs">
+                        {p.liveUrl && (
+                          <a
+                            href={p.liveUrl}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="inline-flex items-center gap-1 text-cobalt-600 hover:text-cobalt-700 font-semibold"
+                          >
+                            Live Command Center <ExternalLink className="w-3 h-3" />
+                          </a>
+                        )}
+                        {p.labTool && (
+                          <button
+                            type="button"
+                            onClick={() => {
+                              setActiveTool(p.labTool);
+                              setActiveTab("lab");
+                            }}
+                            className="inline-flex items-center gap-1 text-cobalt-600 hover:text-cobalt-700 font-semibold"
+                          >
+                            Launch Live Lab <Play className="w-3 h-3" />
+                          </button>
+                        )}
+                        {p.repoUrl && (
+                          <a
+                            href={p.repoUrl}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="inline-flex items-center gap-1 text-zinc-600 hover:text-obsidian"
+                          >
+                            GitHub Source <ExternalLink className="w-3 h-3" />
+                          </a>
+                        )}
+                      </div>
+                    )}
                   </div>
                 </div>
               ))}
@@ -1150,9 +1203,27 @@ export default function PortfolioPage() {
 
       {/* Minimalist Footer */}
       <footer className="border-t border-zinc-200 py-5 px-4 sm:px-6 text-xs font-mono text-zinc-500">
-        <div className="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2">
+        <div className="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-3">
           <span>PEE JAY MYLES MANUEL · SOC ANALYST PORTFOLIO</span>
-          <span>NEXT.JS + FASTAPI + OSV.DEV + GEMINI 2.5 FLASH</span>
+          <div className="flex items-center gap-4">
+            <a
+              href="https://github.com/ALPHAxBAIT"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1 text-zinc-600 hover:text-cobalt-600 transition-colors"
+            >
+              GITHUB <ExternalLink className="w-3 h-3" />
+            </a>
+            <span className="text-zinc-300">|</span>
+            <a
+              href="https://www.linkedin.com/in/pee-jay-myles-manuel-4480a8453"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1 text-zinc-600 hover:text-cobalt-600 transition-colors"
+            >
+              LINKEDIN <ExternalLink className="w-3 h-3" />
+            </a>
+          </div>
         </div>
       </footer>
     </div>
