@@ -964,7 +964,7 @@ export default function PortfolioPage() {
                     Pee Jay Myles Manuel
                   </h1>
                   <p className="text-sm text-zinc-600 mt-1">
-                    Security Operations Center (SOC) Analyst Intern · BS Information Technology, Adamson University
+                    Security Operations Center (SOC) Analyst Intern · Bachelor of Science in Computer Science (BSCS), Adamson University
                   </p>
                 </div>
                 <div className="font-mono text-xs text-zinc-600 space-y-1 md:text-right">
